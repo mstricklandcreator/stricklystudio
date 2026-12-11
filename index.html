@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strickly Studio portfolio</title>
-<meta name="claude:search" content="A one-page UGC creator portfolio website with a sideways-scrolling video gallery, a results section with sales figures per brand, a list of filming styles and settings, a brand list, a short about story and a contact section. Blue checked pattern, white ground and a copper red accent. Also called a creator media kit or UGC portfolio site.">
+<meta name="claude:search" content="A one-page UGC creator portfolio website with a sideways-scrolling video gallery, sticker-style cards, a scrolling ticker and a polaroid photo, a results section with sales figures per brand, a list of filming styles and settings, a brand list, a short about story and a contact section. Blue checked pattern, white ground and a copper red accent. Also called a creator media kit or UGC portfolio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -117,6 +117,42 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
 @media(max-width:760px){.hero,.rgrid,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:420px}.portrait{max-width:360px}nav a.l{display:none}}
 @media(max-width:420px){.car>.vid{flex-basis:78%}.vid .meta{padding:10px 12px 14px}.phone{width:110px}.fan .phone:nth-child(2){width:128px}}
 @media(prefers-reduced-motion:reduce){.fan{animation:none}.fan .phone,.vid,.btn{transition:none}html{scroll-behavior:auto}.bar i{transition:none}}
+
+/* fun layer: sticker cards, squiggles, polaroid, ticker */
+h2::after{content:"";display:block;width:120px;height:14px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8 Q12 1 22 8 T42 8 T62 8 T82 8 T102 8 T118 8' fill='none' stroke='%23d6452a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+.results h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8 Q12 1 22 8 T42 8 T62 8 T82 8 T102 8 T118 8' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.ticker{background:var(--red);color:#fff;border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0;font:700 20px "Familjen Grotesk",sans-serif}
+.ticker div{display:inline-flex;gap:28px;padding-right:28px;animation:tick 28s linear infinite}
+.ticker span::after{content:"";display:inline-block;width:12px;height:12px;margin-left:28px;background:#fff;transform:rotate(45deg);vertical-align:middle}
+@keyframes tick{to{transform:translateX(-100%)}}
+.box{border:3px solid var(--ink);background:var(--bg);box-shadow:8px 8px 0 var(--blue);transition:transform .25s ease}
+.tri .box:nth-child(1){transform:rotate(-1deg)}
+.tri .box:nth-child(2){transform:rotate(.8deg);box-shadow:8px 8px 0 var(--red)}
+.tri .box:nth-child(3){transform:rotate(-.6deg)}
+.tri .box:hover{transform:rotate(0) translateY(-4px)}
+.box h3{display:flex;align-items:center;gap:10px}
+.box h3 svg{width:34px;height:34px;flex:none}
+.box li::marker{color:var(--red)}
+.brands span{border:2px solid var(--ink);transition:transform .2s ease,background .2s ease}
+.brands span:nth-child(3n+1){background:var(--blue2)}
+.brands span:nth-child(odd):hover{transform:rotate(-4deg) scale(1.06)}
+.brands span:nth-child(even):hover{transform:rotate(4deg) scale(1.06)}
+.brands span.more{transform:rotate(-3deg);background:var(--red);border-color:var(--ink);color:#fff}
+.polaroid{background:#fff;padding:14px 14px 0;border-radius:6px;box-shadow:0 18px 30px -18px rgba(10,20,50,.6);transform:rotate(-3deg);position:relative;max-width:440px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.polaroid:hover{transform:rotate(0) scale(1.02)}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:color-mix(in srgb,var(--blue3) 85%,transparent);transform:rotate(3deg)}
+.polaroid .portrait{border-radius:2px}
+.polaroid p{color:#14203a;text-align:center;font:600 18px "Familjen Grotesk",sans-serif;margin:0;padding:12px 0 16px}
+.facts span{border:2px solid var(--ink);background:var(--bg)}
+.facts span:nth-child(odd){transform:rotate(-2deg)}
+.facts span:nth-child(even){transform:rotate(2deg);background:var(--blue2)}
+.results .rows{background:rgba(255,255,255,.08);border:3px solid #fff;border-radius:24px;padding:24px;box-shadow:10px 10px 0 var(--ink)}
+.bar i{background:repeating-linear-gradient(-45deg,#fff 0 10px,#dce7f8 10px 20px)}
+.contact{position:relative;border-top:14px solid transparent;border-image:repeating-linear-gradient(90deg,var(--blue) 0 14px,#fff 14px 28px) 14}
+.sayhi{display:inline-block;background:var(--red);color:#fff;font:700 18px "Familjen Grotesk",sans-serif;padding:8px 18px;border-radius:999px;transform:rotate(-4deg);margin-bottom:16px;border:2px solid var(--bg)}
+.mail{background:linear-gradient(var(--red),var(--red)) no-repeat 0 100%/100% 3px;border:0;padding-bottom:4px;transition:background-size .3s ease,color .3s ease}
+.mail:hover{background-size:100% 100%;color:#fff}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.polaroid,.box,.brands span{transition:none}}
 </style>
 </head>
 <body>
@@ -154,6 +190,8 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   </div>
 </div></header>
 
+<div class="ticker" aria-hidden="true"><div><span>Home + DIY</span><span>Smart home + tech</span><span>Sleep + organization</span><span>Pets</span><span>Travel gear</span><span>Talking heads</span><span>Transformations</span><span>Funny voiceovers</span></div><div><span>Home + DIY</span><span>Smart home + tech</span><span>Sleep + organization</span><span>Pets</span><span>Travel gear</span><span>Talking heads</span><span>Transformations</span><span>Funny voiceovers</span></div></div>
+
 <section class="band" id="work" style="background:var(--card)"><div class="wrap">
   <h2>Selected work</h2>
   <p class="lede">Short-form videos made to run as paid ads on TikTok, Instagram and Meta.</p>
@@ -175,11 +213,11 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   <h2>What I make for brands</h2>
   <p class="lede">One creator, a whole house of settings, locations across Ottawa, and a professional photographer's eye.</p>
   <div class="tri">
-    <div class="box"><h3>Video styles</h3><ul>
+    <div class="box"><h3><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="9" width="20" height="16" rx="4" fill="#d6452a" stroke="#14203a" stroke-width="2.5"/><path d="M23 15l8-5v14l-8-5z" fill="#2f5fae" stroke="#14203a" stroke-width="2.5" stroke-linejoin="round"/></svg>Video styles</h3><ul>
       <li>Talking head and searchable how-to</li><li>B-roll with voiceover</li><li>Product demo</li><li>Before and after transformations</li><li>DIY process, real wins and honest fails</li><li>Funny voiceover and POV</li></ul></div>
-    <div class="box"><h3>Where I film</h3><ul>
+    <div class="box"><h3><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 16L17 5l13 11v13H4z" fill="#dce7f8" stroke="#14203a" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="19" width="8" height="10" fill="#d6452a" stroke="#14203a" stroke-width="2.5"/></svg>Where I film</h3><ul>
       <li>Kitchen and plant wall</li><li>Blue checked ensuite</li><li>Living room with big front windows</li><li>Desk setup and bedroom</li><li>On location around Ottawa when your brief calls for it</li><li>Co-stars: Luna, a dramatic German Shepherd mix, and Felix, a very chill black cat</li></ul></div>
-    <div class="box"><h3>Add-ons</h3><ul>
+    <div class="box"><h3><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l3.6 9.4L30 16l-9.4 3.6L17 29l-3.6-9.4L4 16l9.4-3.6z" fill="#ffd25a" stroke="#14203a" stroke-width="2.5" stroke-linejoin="round"/></svg>Add-ons</h3><ul>
       <li>Extra hooks to test</li><li>Raw footage</li><li>Styled product photos (I'm also a professional photographer)</li><li>Paid usage and whitelisting</li><li>Shot on iPhone 18 Pro and Sony A7R III</li></ul></div>
   </div>
   <h3 style="margin-top:44px">Brands I've created for</h3>
@@ -187,7 +225,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
 </div></section>
 
 <section class="band" id="about" style="background:var(--card)"><div class="wrap about">
-  <div class="portrait"><img src="media/about.jpg" alt="Meghan smiling outdoors, holding her Sony camera" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="polaroid"><div class="portrait"><img src="media/about.jpg" alt="Meghan smiling outdoors, holding her Sony camera" style="width:100%;height:100%;object-fit:cover;display:block"></div><p>Behind the camera</p></div>
   <div>
     <h2>Hi, I'm Meghan.</h2>
     <p class="lede">I've always loved a new adventure. I've lived in Belgium, studied interior design in Italy, gutted and rebuilt a van to live in around Australia, and travelled to more than 40 countries.</p>
@@ -199,6 +237,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
 
 <section class="band contact" id="contact"><div class="wrap">
   <div>
+    <span class="sayhi">Say hi!</span>
     <h2>Let's make something that sells.</h2>
     <p>Tell me about your product and I'll send you three concepts built for it.</p>
     <a class="mail" href="mailto:hello@stricklystudio.com">hello@stricklystudio.com</a>
@@ -209,7 +248,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Strickly Studio · Meghan Strickland</div></footer>
+<footer><div class="wrap">© 2026 Strickly Studio · Meghan Strickland · Made in Ottawa with Luna and Felix supervising</div></footer>
 
 <script>
 {
