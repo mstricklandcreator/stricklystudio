@@ -213,7 +213,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
     {b:"PurePath",v:14.3,t:"sales",n:""},
     {b:"Nomad Lane",v:5.9,t:"sales",n:""}
   ];
-  const brands=["Grounded Labs","PurePath","Dalstrong","Nomad Lane","BestLife4Pets","Vessi Canada","Okura Cookware","HeyWondr","Hug Sleep","Sena","The Big Silk","Rouge Care","Pump Haircare","Blissy","Honeylove","Earth Breeze","Aroma360","PuroAir","Zulay Kitchen","memobottle","Kooly Design"];
+  const brands=["Grounded Labs","PurePath","Dalstrong","Nomad Lane","BestLife4Pets","Vessi Canada","Okura Cookware","HeyWondr","Hug Sleep","Sena","The Big Silk","Rouge Care","Pump Haircare","Blissy","Honeylove","Earth Breeze","Aroma360","PuroAir","memobottle","Kooly Design"];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const grid=document.getElementById("grid");
   grid.innerHTML=work.map(w=>`<article class="vid"><video src="media/${esc(w.v)}.mp4" poster="media/${esc(w.v)}.jpg" controls playsinline preload="none" aria-label="${esc(w.b)} video"></video><div class="meta"><span class="lane">${esc(w.l)}</span><br><b>${esc(w.b)}</b>${w.r?`<div class="res">${esc(w.r)}</div>`:""}<div class="st">${esc(w.s)}</div></div></article>`).join("");
