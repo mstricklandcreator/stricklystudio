@@ -50,6 +50,20 @@ nav a.l:hover{color:var(--ink)}
 .proof div{border-top:3px solid var(--blue);padding-top:10px}
 .proof b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Familjen Grotesk",sans-serif;white-space:nowrap}
 .proof span{color:var(--soft);font-size:14px}
+.herobg{border-bottom:3px solid var(--ink)}
+.hero .card{background:var(--bg);border:3px solid var(--ink);border-radius:28px;padding:clamp(22px,3vw,40px);box-shadow:10px 10px 0 var(--red)}
+.fan .phone{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fan .phone:nth-child(1):hover{transform:rotate(-12deg) translate(18px,6px) scale(1.04)}
+.fan .phone:nth-child(2):hover{transform:translateY(-22px) scale(1.04)}
+.fan .phone:nth-child(3):hover{transform:rotate(12deg) translate(-18px,6px) scale(1.04)}
+.fan{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.tag{transform:rotate(-4deg);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:15px;padding:8px 16px}
+.vid{transition:transform .25s ease,box-shadow .25s ease}
+.vid:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:8px 8px 0 var(--blue)}
+.vid:nth-child(even):hover{transform:translateY(-6px) rotate(1deg);box-shadow:8px 8px 0 var(--red)}
+.btn{transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px) rotate(-2deg)}
 .stage{border-radius:28px;min-height:520px;display:flex;align-items:center;justify-content:center;padding:32px 16px;position:relative;overflow:hidden}
 .fan{display:flex;justify-content:center;align-items:center}
 .phone{width:clamp(130px,14vw,190px);aspect-ratio:9/19;background:#0b0f18;border-radius:28px;padding:7px;box-shadow:0 18px 30px -18px rgba(10,20,50,.55);flex:none}
@@ -57,7 +71,7 @@ nav a.l:hover{color:var(--ink)}
 .fan .phone:nth-child(1){transform:rotate(-8deg) translate(26px,18px)}
 .fan .phone:nth-child(2){transform:translateY(-10px);z-index:2;width:clamp(150px,16vw,214px)}
 .fan .phone:nth-child(3){transform:rotate(8deg) translate(-26px,18px)}
-.tag{position:absolute;left:16px;bottom:16px;background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.tag{position:absolute;left:16px;bottom:8px;background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:20px;scrollbar-width:thin}
 .car>.vid{flex:0 0 clamp(220px,23vw,280px);scroll-snap-align:start}
 .car-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:-8px}
@@ -102,7 +116,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
 @media(max-width:1000px){.tri{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero,.rgrid,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:420px}.portrait{max-width:360px}nav a.l{display:none}}
 @media(max-width:420px){.car>.vid{flex-basis:78%}.vid .meta{padding:10px 12px 14px}.phone{width:110px}.fan .phone:nth-child(2){width:128px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.fan{animation:none}.fan .phone,.vid,.btn{transition:none}html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -114,8 +128,8 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   <a class="btn" href="#contact">Work with me</a>
 </div></nav>
 
-<header class="band" id="top"><div class="wrap hero">
-  <div>
+<header class="band checks herobg" id="top"><div class="wrap hero">
+  <div class="card">
     <p class="who">Meghan Strickland · UGC creator · Ottawa, Canada</p>
     <h1>UGC that sells, filmed in a real home by someone who builds it herself.</h1>
     <p class="lede">Home and DIY, smart home and tech, sleep and organization, pets and everyday gear. Talking heads, demos, transformations and funny voiceovers made to run as your ads.</p>
@@ -130,7 +144,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
       <div><b>27</b><span>paying brands</span></div>
     </div>
   </div>
-  <div class="stage checks" aria-label="Three phone screens showing scenes from my home">
+  <div class="stage" aria-label="Three phone screens showing scenes from my home">
     <div class="fan">
       <div class="phone"><img src="media/v2.jpg" alt="Building the Grounded Labs Oasis side table" loading="eager"></div>
       <div class="phone"><img src="media/v6.jpg" alt="Talking head video holding a Vessi sneaker" loading="eager"></div>
