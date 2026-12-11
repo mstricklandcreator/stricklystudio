@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Email signature · Strickly Studio</title>
+<style>
+body{margin:0;background:#f4f7fc;color:#14203a;font:16px/1.5 Figtree,Arial,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:32px 20px 60px}
+h1{font:700 26px/1.2 "Familjen Grotesk",Arial,sans-serif;margin:0 0 6px}
+p.lead{margin:0 0 22px;color:#4a5873}
+.card{background:#fff;border:2px solid #14203a;border-radius:16px;box-shadow:8px 8px 0 #2f5fae;padding:26px 22px}
+.btn{display:inline-block;margin:22px 0 6px;font:700 17px Arial,sans-serif;color:#fff;background:#d6452a;border:2px solid #14203a;border-radius:999px;box-shadow:4px 4px 0 #14203a;padding:10px 22px;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14203a}
+#done{font-weight:700;color:#2f5fae;margin-left:10px}
+ol{padding-left:22px}li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Your Gmail signature</h1>
+<p class="lead">Press the button, then paste into Gmail. Links stay clickable.</p>
+
+<div class="card">
+<!-- SIGNATURE START -->
+<div id="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#14203a">
+<tr>
+<td valign="top" style="padding:0 14px 0 0;width:124px">
+<a href="https://stricklystudio.com" style="text-decoration:none"><img src="https://stricklystudio.com/media/sig-photo.png" width="124" height="124" alt="Meghan Strickland" style="display:block;width:124px;height:124px;border:0"></a>
+</td>
+<td valign="middle" style="padding:4px 0 0 0">
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:24px;font-weight:bold;color:#14203a">Meghan Strickland</div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;font-weight:bold;color:#d6452a;padding-top:2px">UGC Creator</div>
+<img src="https://stricklystudio.com/media/sig-wave.png" width="72" height="7" alt="" style="display:block;width:72px;height:7px;border:0;margin:3px 0 10px 0">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
+<tr>
+<td style="background-color:#ffffff;border:2px solid #14203a;border-radius:999px;padding:5px 12px">
+<a href="https://stricklystudio.com" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;font-weight:bold;color:#14203a;text-decoration:none">&#10022;&nbsp;stricklystudio.com</a>
+</td>
+<td style="width:8px;font-size:0;line-height:0">&nbsp;</td>
+<td style="background-color:#2f5fae;border:2px solid #14203a;border-radius:999px;padding:5px 12px">
+<a href="https://instagram.com/strickly.meg" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;font-weight:bold;color:#ffffff;text-decoration:none">@strickly.meg</a>
+</td>
+</tr>
+</table>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;padding-top:9px"><a href="mailto:hello@stricklystudio.com" style="color:#4a5873;text-decoration:none">hello@stricklystudio.com</a></div>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding:12px 0 0 0">
+<img src="https://stricklystudio.com/media/sig-strip.png" width="420" height="12" alt="" style="display:block;width:420px;max-width:100%;height:12px;border:0">
+</td>
+</tr>
+</table>
+</div>
+<!-- SIGNATURE END -->
+</div>
+
+<button class="btn" id="copy" type="button">Copy signature</button><span id="done"></span>
+
+<h2 style="font:700 20px 'Familjen Grotesk',Arial,sans-serif;margin:30px 0 6px">Add it to Gmail (on a computer)</h2>
+<ol>
+<li>Press <b>Copy signature</b> above.</li>
+<li>In Gmail, click the gear (top right), then <b>See all settings</b>.</li>
+<li>On the <b>General</b> tab, scroll to <b>Signature</b> and click <b>+ Create new</b>. Name it "Strickly Studio".</li>
+<li>Click in the empty box and paste (Cmd+V on Mac, Ctrl+V on Windows).</li>
+<li>Under <b>Signature defaults</b>, pick hello@stricklystudio.com in the <b>For</b> menu and choose this signature for new emails and replies.</li>
+<li>Scroll to the bottom and click <b>Save Changes</b>. Send yourself a test email to check it.</li>
+</ol>
+<p style="color:#4a5873;font-size:14px">If the button doesn't copy, drag to highlight the signature in the white box, copy it, and paste. Don't paste from your phone, since the Gmail app only keeps plain text signatures.</p>
+</div>
+<script>
+document.getElementById('copy').onclick=function(){
+  var el=document.getElementById('sig'),r=document.createRange(),s=window.getSelection();
+  s.removeAllRanges();r.selectNodeContents(el);s.addRange(r);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  s.removeAllRanges();
+  document.getElementById('done').textContent=ok?'Copied! Now paste it into Gmail.':'Highlight the signature and copy it by hand.';
+};
+</script>
+</body>
+</html>
