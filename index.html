@@ -104,12 +104,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .svc ul{margin:0;padding-left:18px}
 .svc li{margin-bottom:6px}
 .svc li::marker{color:var(--red)}
-.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.brands span{border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;background:var(--cream);transition:transform .2s ease}
-.brands span:nth-child(4n+2){background:var(--mustard)}
-.brands span:nth-child(4n+3){background:var(--sage)}
-.brands span:hover{transform:rotate(-4deg) scale(1.06)}
-.brands span.more{background:var(--red);color:#fff;border-color:var(--red)}
+.brands{margin-top:16px;margin-inline:calc(50% - 50vw)}
+.brands div{animation-duration:45s;animation-direction:reverse}
 .about{background:var(--blue)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) auto;gap:clamp(20px,4vw,56px);align-items:center}
 .tl{border-left:2px solid var(--red);padding-left:26px;display:grid;gap:22px}
@@ -197,7 +193,7 @@ footer{background:var(--deep);color:var(--cream);padding:20px max(5vw,16px);font
     <div><h3>Add-ons</h3><ul><li>Extra hooks to test</li><li>Raw footage</li><li>Styled product photos</li><li>Paid usage and whitelisting</li><li>Shot on iPhone 18 Pro and Sony A7R III</li></ul></div>
   </div>
   <h3 style="margin-top:40px">Brands I've created for</h3>
-  <div class="brands" id="brands"></div>
+  <div class="ticker brands" id="brands"></div>
 </div></section>
 
 <section class="band about" id="about"><div class="wrap">
@@ -250,7 +246,8 @@ footer{background:var(--deep);color:var(--cream);padding:20px max(5vw,16px);font
   grid.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
   const max=Math.max(...res.map(r=>r.v));
   document.getElementById("rows").innerHTML=res.map(r=>`<div class="row"><div class="top"><span>${esc(r.b)}</span><span>CA$${r.v.toFixed(1)}K ${esc(r.t)}</span></div><div class="bar"><i data-w="${(r.v/max*100).toFixed(1)}"></i></div>${r.n?`<small>${esc(r.n)}</small>`:""}</div>`).join("");
-  document.getElementById("brands").innerHTML=brands.map(b=>`<span>${esc(b)}</span>`).join("")+`<span class="more">+ 130 more</span>`;
+  const bl=brands.map(b=>`<span>${esc(b)}</span>`).join("")+`<span>+ 130 more</span>`;
+  document.getElementById("brands").innerHTML=`<div>${bl}</div><div aria-hidden="true">${bl}</div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const i of document.querySelectorAll(".bar i"))i.style.width=i.dataset.w+"%"}));
 }
 </script>
